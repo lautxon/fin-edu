@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  image-rendering: pixelated;
+}
+
+body {
+  font-family: 'Press Start 2P', cursive;
+  background-color: #0f0f1a;
+  color: #fff;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+@layer components {
+  .btn-pixel {
+    @apply font-pixel text-xs md:text-sm px-6 py-4 
+           bg-pixel-green-600 hover:bg-pixel-green-500 
+           border-4 border-pixel-green-800 
+           shadow-[4px_4px_0px_0px_rgba(0,0,0,0.5)]
+           hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,0.5)]
+           hover:translate-x-[2px] hover:translate-y-[2px]
+           transition-all duration-100
+           text-white uppercase leading-relaxed;
+  }
+
+  .btn-pixel-danger {
+    @apply font-pixel text-xs md:text-sm px-6 py-4 
+           bg-pixel-red-600 hover:bg-pixel-red-500 
+           border-4 border-pixel-red-800 
+           shadow-[4px_4px_0px_0px_rgba(0,0,0,0.5)]
+           hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,0.5)]
+           hover:translate-x-[2px] hover:translate-y-[2px]
+           transition-all duration-100
+           text-white uppercase leading-relaxed;
+  }
+
+  .btn-pixel-gold {
+    @apply font-pixel text-xs md:text-sm px-6 py-4 
+           bg-pixel-gold-500 hover:bg-pixel-gold-400 
+           border-4 border-pixel-gold-700 
+           shadow-[4px_4px_0px_0px_rgba(0,0,0,0.5)]
+           hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,0.5)]
+           hover:translate-x-[2px] hover:translate-y-[2px]
+           transition-all duration-100
+           text-white uppercase leading-relaxed;
+  }
+
+  .card-pixel {
+    @apply bg-pixel-dark border-4 border-pixel-green-600 
+           shadow-[8px_8px_0px_0px_rgba(0,0,0,0.5)]
+           p-6 md:p-8;
+  }
+
+  .text-pixel {
+    @apply font-pixel text-xs md:text-sm leading-relaxed;
+  }
+
+  .text-pixel-lg {
+    @apply font-pixel text-sm md:text-base leading-relaxed;
+  }
+
+  .text-pixel-xl {
+    @apply font-pixel text-base md:text-lg leading-relaxed;
+  }
+}
+
+/* Pixel Art Character */
+.pixel-character {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Scanline effect */
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+}
+
+/* Coin animation */
+@keyframes coinFloat {
+  0%, 100% {
+    transform: translateY(0) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotateY(180deg);
+  }
+}
+
+.coin-float {
+  animation: coinFloat 2s ease-in-out infinite;
+}
+
+/* Level up animation */
+@keyframes levelUp {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.level-up {
+  animation: levelUp 0.5s ease-out;
+}
+
+/* Damage flash */
+@keyframes damageFlash {
+  0%, 100% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: rgba(255, 0, 0, 0.3);
+  }
+}
+
+.damage-flash {
+  animation: damageFlash 0.3s ease-out;
+}
+
+/* Success glow */
+@keyframes successGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(72, 184, 72, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(72, 184, 72, 1);
+  }
+}
+
+.success-glow {
+  animation: successGlow 0.5s ease-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a2e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #48b848;
+  border: 2px solid #1a1a2e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #68c868;
+}
