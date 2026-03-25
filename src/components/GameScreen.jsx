@@ -7,7 +7,6 @@ const GameScreen = ({ scenario, wealth, onChoose, onQuit, level }) => {
   const [showResult, setShowResult] = useState(false)
   const [isCorrect, setIsCorrect] = useState(null)
 
-  // Reset state when scenario changes
   useEffect(() => {
     setSelectedOption(null)
     setShowResult(false)
@@ -22,7 +21,7 @@ const GameScreen = ({ scenario, wealth, onChoose, onQuit, level }) => {
     
     setTimeout(() => {
       onChoose(option)
-    }, 2500)
+    }, 6000)
   }
 
   const formatMoney = (amount) => {
@@ -38,7 +37,6 @@ const GameScreen = ({ scenario, wealth, onChoose, onQuit, level }) => {
 
   return (
     <div className="min-h-screen p-4 relative">
-      {/* Background */}
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(15)].map((_, i) => (
           <div
@@ -55,18 +53,12 @@ const GameScreen = ({ scenario, wealth, onChoose, onQuit, level }) => {
         ))}
       </div>
 
-      {/* Header - Wealth & Level */}
       <div className="relative z-10 mb-6">
         <div className="flex items-center justify-between gap-4">
-          {/* Quit Button */}
-          <button
-            onClick={onQuit}
-            className="btn-pixel-danger text-xs px-4 py-2"
-          >
+          <button onClick={onQuit} className="btn-pixel-danger text-xs px-4 py-2">
             <ArrowLeft className="w-4 h-4" />
           </button>
 
-          {/* Wealth Display */}
           <div className="card-pixel flex-1">
             <div className="flex items-center justify-center gap-2">
               <PixelCoin className="w-6 h-6 coin-float" />
@@ -77,13 +69,11 @@ const GameScreen = ({ scenario, wealth, onChoose, onQuit, level }) => {
             </div>
           </div>
 
-          {/* Level */}
           <div className="card-pixel">
             <span className="text-pixel text-pixel-blue-300">NIVEL {level}</span>
           </div>
         </div>
 
-        {/* Progress Bar */}
         <div className="mt-4 card-pixel py-2">
           <div className="flex items-center gap-2 mb-2">
             <TrendingUp className="w-4 h-4 text-pixel-green-400" />
@@ -103,10 +93,8 @@ const GameScreen = ({ scenario, wealth, onChoose, onQuit, level }) => {
         </div>
       </div>
 
-      {/* Scenario Card */}
       <div className="relative z-10 max-w-4xl mx-auto">
         <div className="card-pixel mb-6">
-          {/* Category Badge */}
           <div className="flex items-center gap-2 mb-4">
             <BookOpen className="w-5 h-5 text-pixel-blue-400" />
             <span className="text-pixel text-pixel-blue-300 uppercase">
@@ -114,12 +102,10 @@ const GameScreen = ({ scenario, wealth, onChoose, onQuit, level }) => {
             </span>
           </div>
 
-          {/* Question */}
           <h2 className="text-pixel-lg md:text-pixel-xl text-white mb-6 leading-loose">
             {scenario.question}
           </h2>
 
-          {/* Character */}
           <div className="flex justify-center mb-6">
             <PixelCharacter 
               className="w-20 h-20 md:w-24 md:h-24" 
@@ -127,7 +113,6 @@ const GameScreen = ({ scenario, wealth, onChoose, onQuit, level }) => {
             />
           </div>
 
-          {/* Options */}
           <div className="space-y-4">
             {scenario.options.map((option, index) => (
               <button
@@ -153,45 +138,52 @@ const GameScreen = ({ scenario, wealth, onChoose, onQuit, level }) => {
           </div>
         </div>
 
-        {/* Result Message */}
         {showResult && selectedOption !== null && (
-          <div className={`card-pixel mb-6 text-center animate-pixel-bounce ${
-            scenario.options[selectedOption].catastrophic
-              ? 'border-pixel-red-600 bg-pixel-red-900/50'
-              : isCorrect
-              ? 'border-pixel-green-600 bg-pixel-green-900/50'
-              : 'border-pixel-blue-600 bg-pixel-blue-900/50'
-          }`}>
-            <div className="flex justify-center mb-4">
-              {scenario.options[selectedOption].catastrophic ? (
-                <PixelSkull className="w-16 h-16" />
-              ) : isCorrect ? (
-                <PixelTrophy className="w-16 h-16" />
-              ) : (
-                <PixelCoin className="w-16 h-16" />
-              )}
-            </div>
-            <p className="text-pixel-lg text-white mb-2">
-              {scenario.options[selectedOption].consequence}
-            </p>
-            <p className="text-pixel text-pixel-green-300">
-              {scenario.options[selectedOption].lesson}
-            </p>
-            {!scenario.options[selectedOption].catastrophic && (
-              <p className={`text-pixel mt-2 ${
-                scenario.options[selectedOption].wealthChange >= 0
-                  ? 'text-pixel-green-400'
-                  : 'text-pixel-red-400'
-              }`}>
-                {scenario.options[selectedOption].wealthChange >= 0 ? '+' : ''}
-                ${scenario.options[selectedOption].wealthChange.toLocaleString()}
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div className="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+            
+            <div className={`relative z-10 card-pixel max-w-lg w-full text-center animate-pixel-bounce ${
+              scenario.options[selectedOption].catastrophic
+                ? 'border-pixel-red-600 bg-pixel-red-900/90'
+                : isCorrect
+                ? 'border-pixel-green-600 bg-pixel-green-900/90'
+                : 'border-pixel-blue-600 bg-pixel-blue-900/90'
+            }`}>
+              <div className="flex justify-center mb-4">
+                {scenario.options[selectedOption].catastrophic ? (
+                  <PixelSkull className="w-16 h-16 animate-pulse" />
+                ) : isCorrect ? (
+                  <PixelTrophy className="w-16 h-16 coin-float" />
+                ) : (
+                  <PixelCoin className="w-16 h-16 coin-float" />
+                )}
+              </div>
+              <p className="text-pixel-lg text-white mb-4 leading-loose">
+                {scenario.options[selectedOption].consequence}
               </p>
-            )}
+              <p className="text-pixel text-pixel-green-300 mb-4 leading-relaxed">
+                {scenario.options[selectedOption].lesson}
+              </p>
+              {!scenario.options[selectedOption].catastrophic && (
+                <p className={`text-pixel-xl font-bold ${
+                  scenario.options[selectedOption].wealthChange >= 0
+                    ? 'text-pixel-green-400'
+                    : 'text-pixel-red-400'
+                }`}>
+                  {scenario.options[selectedOption].wealthChange >= 0 ? '+' : ''}
+                  ${scenario.options[selectedOption].wealthChange.toLocaleString()}
+                </p>
+              )}
+              
+              <div className="mt-6 flex justify-center items-center gap-2 text-pixel text-pixel-green-400">
+                <span>Siguiente escenario en</span>
+                <span className="animate-pixel-pulse">...</span>
+              </div>
+            </div>
           </div>
         )}
       </div>
 
-      {/* Scanlines */}
       <div className="absolute inset-0 scanlines pointer-events-none"></div>
     </div>
   )
