@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { PixelCharacter, PixelCoin, PixelSkull, PixelTrophy } from '../pixelArt.jsx'
 import { TrendingUp, DollarSign, BookOpen, ArrowLeft } from 'lucide-react'
 
@@ -6,6 +6,13 @@ const GameScreen = ({ scenario, wealth, onChoose, onQuit, level }) => {
   const [selectedOption, setSelectedOption] = useState(null)
   const [showResult, setShowResult] = useState(false)
   const [isCorrect, setIsCorrect] = useState(null)
+
+  // Reset state when scenario changes
+  useEffect(() => {
+    setSelectedOption(null)
+    setShowResult(false)
+    setIsCorrect(null)
+  }, [scenario.id])
 
   const handleSelect = (option, index) => {
     if (showResult) return
